@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fa">
+  <title>Dreamy Room - Girly Room Decor</title>
+  <meta name="description" content="Decorate your room with girly, pink and elegant ideas. Upload a room photo and preview a dreamy decoration concept.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root {
+      --pink: #ed7fa4;
+      --pink-dark: #c95d82;
+      --pink-pale: #fff0f5;
+      --cream: #fffaf4;
+      --gold: #cda66a;
+      --ink: #4c3540;
+      --muted: #806772;
+      --white: #fff;
+      --shadow: 0 18px 45px rgba(151, 76, 105, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkingsystemFont, "Segoe UI", sans-serif;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(205, 166, 106, .18);
+      background: rgba(255, 250, 244, .92);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-size: 21px; }
+    .brand-mark { width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--pink-dark); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; }
+    .nav-links a:hover { color: var(--pink-dark); }
+    .lang-select { border: 1px solid #ead0da; background: white; color: var(--ink); border-radius: 999px; padding: 9px 12px; }
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding-block: 70px;
+    }
+    .eyebrow { color: var(--pink-dark); text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: 14px 0 20px; max-width: 650px; font-size: clamp(48px, 6vw, 82px); line-height: .96; font-weight: 500; }
+    h1 em { color: var(--pink-dark); font-weight: 500; }
+    .hero p { max-width: 540px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .actions { display: flex; gap: 12px; margin-top: 30px; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 22px;
+      cursor: pointer;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+    .btn-primary { background: var(--pink-dark); color: white; box-shadow: 0 12px 24px rgba(201, 93, 130, .22); }
+    .btn-primary:hover { transform: translateY(-2px); background: #b94f74; }
+    .btn-secondary { background: white; border: 1px solid #eccbd7; color: var(--ink); }
+    .hero-visual { position: relative; min-height: 510px; }
+    .hero-photo {
+      position: absolute;
+      inset: 20px 0 20px 55px;
+      border-radius: 240px 240px 28px 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .floating-card {
+      position: absolute;
+      left: 0;
+      bottom: 80px;
+      width: 190px;
+      padding: 18px;
+      background: rgba(255,255,255,.94);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .floating-card strong { display: block; font-family: Georgia, serif; font-size: 18px; }
+    .floating-card span { color: var(--muted); font-size: 12px; }
+    section { padding-block: 82px; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(38px, 4vw, 54px); margin: 10px 0 12px; font-weight: 500; }
+    .section-head p { color: var(--muted); line-height: 1.7; }
+    .inspiration { background: var(--pink-pale); }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .room-card { background: white; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 35px rgba(151,76,105,.08); }
+    .room-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .room-card div { padding: 18px; }
+    .room-card h3 { margin: 0 0 7px; font-size: 21px; }
+    .room-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .demo-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; align-items: start; }
+    .panel { background: white; border: 1px solid #f2dce4; border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+    label { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 800; }
+    .upload-box {
+      min-height: 150px;
+      border: 1.5px dashed #dda3b7;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      cursor: pointer;
+      background: #fffafa;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .upload-box input { display: none; }
+    textarea { width: 100%; min-height: 100px; resize: vertical; border: 1px solid #ead1dc; border-radius: 14px; padding: 12px; color: var(--ink); }
+    .style-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .style-chip { border: 1px solid #eccbd7; background: white; color: var(--ink); border-radius: 999px; padding: 9px 12px; cursor: pointer; }
+    .style-chip.active { background: var(--pink-pale); border-color: var(--pink); color: var(--pink-dark); }
+    .preview {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #eee7e7;
+    }
+    .preview img { width: 100%; height: 520px; object-fit: cover; }
+    .preview.empty { display: grid; place-items: center; background: linear-gradient(135deg, #f7edf0, #fffaf4); color: var(--muted); text-align: center; }
+    .decor-overlay { display: none; position: absolute; inset: 0; pointer-events: none; }
+    .preview.ready .decor-overlay { display: block; }
+    .heart-row { position: absolute; top: 18px; left: 0; right: 0; text-align: center; color: #f7b1c8; font-size: 28px; letter-spacing: 18px; text-shadow: 0 2px 8px rgba(201,93,130,.25); }
+    .gold-frame { position: absolute; right: 9%; top: 14%; width: 26%; aspect-ratio: 1; border: 8px solid rgba(205,166,106,.8); box-shadow: 0 0 0 3px rgba(255,255,255,.7); transform: rotate(2deg); }
+    .gold-frame::after { content: "♡"; display: grid; place-items: center; width: 100%; height: 100%; background: rgba(255,240,245,.62); color: var(--pink-dark); font-size: 52px; }
+    .pink-rug { position: absolute; width: 42%; height: 22%; left: 29%; bottom: 4%; border-radius: 50%; background: radial-gradient(ellipse, rgba(244,179,199,.82), rgba(237,127,164,.42) 70%, transparent 72%); border: 3px solid rgba(255,255,255,.55); }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .guide { border-top: 1px solid #e4c4d1; padding-top: 20px; }
+    .guide-number { color: var(--gold); font-family: Georgia, serif; font-size: 30px; }
+    .guide h3 { font-size: 22px; margin: 10px 0 8px; }
+    .guide p { color: var(--muted); line-height: 1.65; }
+    .video-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 20px; }
+    .video-card { position: relative; min-height: 400px; border-radius: 22px; overflow: hidden; background: #ddd; }
+    .video-card img { width: 100%; height: 400px; object-fit: cover; }
+    .video-card .overlay { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(76,53,64,.76)); display: flex; align-items: end; padding: 24px; color: white; }
+    .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 62px; height: 62px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--pink-dark); cursor: pointer; font-size: 20px; }
+    .video-stack { display: grid; gap: 20px; }
+    .mini-video { height: 190px; }
+    .mini-video img { height: 190px; }
+    .mini-video .overlay { padding: 16px; }
+    .mini-video .play { width: 48px; height: 48px; }
+    footer { border-top: 1px solid #ead8df; padding: 30px 0; color: var(--muted); }
+    footer .container { display: flex; justify-content: space-between; align-items: center; }
+    .toast { position: fixed; right: 20px; bottom: 20px; transform: translateY(100px); opacity: 0; background: var(--ink); color: white; border-radius: 12px; padding: 13px 16px; z-index: 100; transition: .25s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
+      .hero, .demo-grid { grid-template-columns: 1fr; }
+      .hero { padding-block: 45px; }
+      .hero-visual { min-height: 430px; }
+      .hero-photo { left: 25px; }
+      .card-grid, .guide-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+      .preview, .preview img { min-height: 420px; height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:76px">
+      <a class="brand" href="#"><span class="brand-mark">♡</span><span>Dreamy Room</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#inspiration" data-i18n="nav_inspiration">Inspiration</a>
+        <a href="#demo" data-i18n="nav_demo">Try the demo</a>
+        <a href="#guides" data-i18n="nav_guides">Guides</a>
+        <a href="#videos" data-i18n="nav_videos">Videos</a>
+      </nav>
+      <select id="language" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Your dream space starts here</div>
+        <h1><span data-i18n="hero_title">Create a</span> <em data-i18n="hero_em">dreamy room</em></h1>
+        <p data-i18n="hero_text">Soft colors, pretty details and smart styling ideas made to turn your bedroom into a lovely girly retreat.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#demo" data-i18n="hero_cta">Design your room</a>
+          <a class="btn btn-secondary" href="#guides" data-i18n="hero_secondary">See ideas</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Pink bedroom inspiration">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Elegant pink and cream bedroom">
+        </div>
+        <div class="floating-card">
+          <strong data-i18n="floating_title">Soft & dreamy</strong>
+          <span data-i18n="floating_text">Pink · Gold · Cozy</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="inspiration" class="inspiration">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="inspiration_eyebrow">Find your mood</div>
+          <h2 data-i18n="inspiration_title">Pretty rooms for every style</h2>
+          <p data-i18n="inspiration_text">Mix a theme with your favorite colors and add details that feel truly yours.</p>
+        </div>
+        <div class="card-grid">
+          <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=700&q=85" alt="Coquette pink bedroom">
+            <div><h3 data-i18n="card1_title">Rose coquette</h3><p data-i18n="card1_text">Bows, ruffles and warm gold accents.</p></div>
+          </article>
+          <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=700&q=85" alt="Pastel bedroom">
+            <div><h3 data-i18n="card2_title">Pastel cozy</h3><p data-i18n="card2_text">Soft tones, plush textiles and calm energy.</p></div>
+          </article>
+          <article class="room-card">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=85" alt="Elegant feminine bedroom">
+            <div><h3 data-i18n="card3_title">Modern feminine</h3><p data-i18n="card3_text">Clean lines with elegant, feminine details.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="demo_eyebrow">Visual preview</div>
+          <h2 data-i18n="demo_title">Imagine your room</h2>
+          <p data-i18n="demo_text">Upload a photo, describe your wish and try a decorative preview. This demo uses a local overlay, not real AI generation.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="panel">
+            <label data-i18n="photo_label">Room photo</label>
+            <label class="upload-box" id="uploadBox">
+              <input id="photoInput" type="file" accept="image/*">
+              <span id="uploadText" data-i18n="upload_text">Tap to upload a photo<br><small>PNG or JPG</small></span>
+            </label>
+            <label for="wish" data-i18n="wish_label">Describe your dream style</label>
+            <textarea id="wish" data-i18n-placeholder="wish_placeholder" placeholder="Pink walls, gold mirror, cozy lights and a cute desk..."></textarea>
+            <label data-i18n="style_label" style="margin-top:14px">Choose a style</label>
+            <div class="style-options">
+              <button class="style-chip active" type="button" data-i18n="style1">Coquette</button>
+              <button class="style-chip" type="button" data-i18n="style2">Kawaii</button>
+              <button class="style-chip" type="button" data-i18n="style3">Elegant</button>
+            </div>
+            <button class="btn btn-primary" id="generateBtn" style="width:100%" data-i18n="generate_btn">Create preview</button>
+          </div>
+          <div id="preview" class="preview empty">
+            <span data-i18n="preview_empty">Your preview will appear here</span>
+            <img id="previewImage" alt="Uploaded room preview" hidden>
+            <div class="decor-overlay" aria-hidden="true">
+              <div class="heart-row">♡ ♡ ♡ ♡ ♡</div>
+              <div class="gold-frame"></div>
+              <div class="pink-rug"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides" class="inspiration">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="guides_eyebrow">Helpful guide</div>
+          <h2 data-i18n="guides_title">Three steps to a prettier room</h2>
+        </div>
+        <div class="guide-grid">
+          <article class="guide"><div class="guide-number">01</div><h3 data-i18n="guide1_title">Choose a palette</h3><p data-i18n="guide1_text">Pick one main color, one soft neutral and one metallic detail for an easy, polished look.</p></article>
+          <article class="guide"><div class="guide-number">02</div><h3 data-i18n="guide2_title">Style the focal point</h3><p data-i18n="guide2_text">Start with the bed or desk. Use a headboard, mirror or pretty wall art to give the room a clear center.</p></article>
+          <article class="guide"><div class="guide-number">03</div><h3 data-i18n="guide3_title">Add small magic</h3><p data-i18n="guide3_text">Finish with warm lights, flowers, bows and soft textures. Leave a little breathing room.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="videos_eyebrow">Watch & learn</div>
+          <h2 data-i18n="videos_title">Easy decorating ideas</h2>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85" alt="Room makeover tutorial">
+            <button class="play" data-video="quick" aria-label="Play video">▶</button>
+            <div class="overlay"><h3 data-i18n="video1_title">A quick pink room makeover</h3></div>
+          </article>
+          <div class="video-stack">
+            <article class="video-card mini-video">
+              <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=85" alt="Desk styling tutorial">
+              <button class="play" data-video="desk" aria-label="Play video">▶</button>
+              <div class="overlay"><h3 data-i18n="video2_title">Style your desk</h3></div>
+            </article>
+            <article class="video-card mini-video">
+              <img src="https://images.unsplash.com/photo-1617104611623-c5c6d6a2c5a6?auto=format&fit=crop&w=700&q=85" alt="Cozy bedroom lighting">
+              <button class="play" data-video="lights" aria-label="Play video">▶</button>
+              <div class="overlay"><h3 data-i18n="video3_title">Warm lighting trick</h3></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="brand" href="#"><span class="brand-mark">♡</span><span>Dreamy Room</span></a>
+      <span data-i18n="footer_text">Made for lovely spaces</span>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const translations = {
+      en: {nav_inspiration:"Inspiration",nav_demo:"Try the demo",nav_guides:"Guides",nav_videos:"Videos",eyebrow:"Your dream space starts here",hero_title:"Create a",hero_em:"dreamy room",hero_text:"Soft colors, pretty details and smart styling ideas made to turn your bedroom into a lovely girly retreat.",hero_cta:"Design your room",hero_secondary:"See ideas",floating_title:"Soft & dreamy",floating_text:"Pink · Gold · Cozy",inspiration_eyebrow:"Find your mood",inspiration_title:"Pretty rooms for every style",inspiration_text:"Mix a theme with your favorite colors and add details that feel truly yours.",card1_title:"Rose coquette",card1_text:"Bows, ruffles and warm gold accents.",card2_title:"Pastel cozy",card2_text:"Soft tones, plush textiles and calm energy.",card3_title:"Modern feminine",card3_text:"Clean lines with elegant, feminine details.",demo_eyebrow:"Visual preview",demo_title:"Imagine your room",demo_text:"Upload a photo, describe your wish and try a decorative preview. This demo uses a local overlay, not real AI generation.",photo_label:"Room photo",upload_text:"Tap to upload a photo<br><small>PNG or JPG</small>",wish_label:"Describe your dream style",wish_placeholder:"Pink walls, gold mirror, cozy lights and a cute desk...",style_label:"Choose a style",style1:"Coquette",style2:"Kawaii",style3:"Elegant",generate_btn:"Create preview",preview_empty:"Your preview will appear here",guides_eyebrow:"Helpful guide",guides_title:"Three steps to a prettier room",guide1_title:"Choose a palette",guide1_text:"Pick one main color, one soft neutral and one metallic detail for an easy, polished look.",guide2_title:"Style the focal point",guide2_text:"Start with the bed or desk. Use a headboard, mirror or pretty wall art to give the room a clear center.",guide3_title:"Add small magic",guide3_text:"Finish with warm lights, flowers, bows and soft textures. Leave a little breathing room.",videos_eyebrow:"Watch & learn",videos_title:"Easy decorating ideas",video1_title:"A quick pink room makeover",video2_title:"Style your desk",video3_title:"Warm lighting trick",footer_text:"Made for lovely spaces"},
+      it: {nav_inspiration:"Ispirazione",nav_demo:"Prova la demo",nav_guides:"Guide",nav_videos:"Video",eyebrow:"Il tuo spazio dei sogni",hero_title:"Crea una",hero_em:"camera da sogno",hero_text:"Colori morbidi, dettagli graziosi e idee intelligenti per trasformare la tua camera in un rifugio femminile.",hero_cta:"Decora la tua stanza",hero_secondary:"Vedi le idee",floating_title:"Morbidamente sognante",floating_text:"Rosa · Oro · Accogliente",inspiration_eyebrow:"Trova il tuo stile",inspiration_title:"Camere belle per ogni gusto",inspiration_text:"Unisci un tema ai tuoi colori preferiti e aggiungi dettagli davvero tuoi.",card1_title:"Coquette rosa",card1_text:"Fiocchi, ruches e dettagli dorati.",card2_title:"Pastel cozy",card2_text:"Toni morbidi, tessuti soffici e calma.",card3_title:"Femminile moderno",card3_text:"Linee pulite con dettagli eleganti.",demo_eyebrow:"Anteprima visuale",demo_title:"Immagina la tua camera",demo_text:"Carica una foto, descrivi il tuo desiderio e prova un’anteprima decorativa. Questa demo usa una sovrapposizione locale, non la vera IA.",photo_label:"Foto della camera",upload_text:"Tocca per caricare una foto<br><small>PNG o JPG</small>",wish_label:"Descrivi il tuo stile dei sogni",wish_placeholder:"Pareti rosa, specchio oro, luci calde e una scrivania carina...",style_label:"Scegli uno stile",style1:"Coquette",style2:"Kawaii",style3:"Elegante",generate_btn:"Crea anteprima",preview_empty:"La tua anteprima apparirà qui",guides_eyebrow:"Guida utile",guides_title:"Tre passi per una stanza più bella",guide1_title:"Scegli una palette",guide1_text:"Prendi un colore principale, un neutro morbido e un dettaglio metallico.",guide2_title:"Decora il punto focale",guide2_text:"Parti dal letto o dalla scrivania e usa specchio o arte da parete.",guide3_title:"Aggiungi un tocco magico",guide3_text:"Completa con luci calde, fiori, fiocchi e tessuti morbidi.",videos_eyebrow:"Guarda e impara",videos_title:"Idee facili da fare",video1_title:"Trasformazione rosa veloce",video2_title:"Decora la tua scrivania",video3_title:"Il trucco delle luci calde",footer_text:"Creato per spazi adorabili"},
+      es: {nav_inspiration:"Inspiración",nav_demo:"Probar demo",nav_guides:"Guías",nav_videos:"Vídeos",eyebrow:"Tu espacio de ensueño",hero_title:"Crea una",hero_em:"habitación soñadora",hero_text:"Colores suaves y detalles bonitos para convertir tu habitación en un refugio femenino.",hero_cta:"Diseña tu habitación",hero_secondary:"Ver ideas",floating_title:"Suave y soñador",floating_text:"Rosa · Dorado · Acogedor",inspiration_eyebrow:"Encuentra tu estilo",inspiration_title:"Habitaciones bonitas para todos",inspiration_text:"Combina un tema con tus colores favoritos y añade detalles tuyos.",card1_title:"Coqueta rosa",card1_text:"Lazos, volantes y dorado cálido.",card2_title:"Pastel acogedor",card2_text:"Tonos suaves y mucha calma.",card3_title:"Femenina moderna",card3_text:"Líneas limpias y detalles elegantes.",demo_eyebrow:"Vista previa",demo_title:"Imagina tu habitación",demo_text:"Sube una foto, describe tu deseo y prueba una vista previa decorativa local.",photo_label:"Foto de la habitación",upload_text:"Toca para subir una foto<br><small>PNG o JPG</small>",wish_label:"Describe tu estilo ideal",wish_placeholder:"Paredes rosas, espejo dorado, luces cálidas...",style_label:"Elige un estilo",style1:"Coqueta",style2:"Kawaii",style3:"Elegante",generate_btn:"Crear vista previa",preview_empty:"Tu vista previa aparecerá aquí",guides_eyebrow:"Guía útil",guides_title:"Tres pasos para una habitación bonita",guide1_title:"Elige una paleta",guide1_text:"Escoge un color principal, uno neutro y un detalle metálico.",guide2_title:"Dale protagonismo",guide2_text:"Empieza por la cama o escritorio y añade un espejo o arte.",guide3_title:"Añade magia",guide3_text:"Termina con luces cálidas, flores, lazos y texturas suaves.",videos_eyebrow:"Mira y aprende",videos_title:"Ideas fáciles",video1_title:"Cambio rápido a rosa",video2_title:"Decora tu escritorio",video3_title:"Truco de iluminación cálida",footer_text:"Hecho para espacios encantadores"},
+      fr: {nav_inspiration:"Inspiration",nav_demo:"Essayer",nav_guides:"Guides",nav_videos:"Vidéos",eyebrow:"Ton espace de rêve",hero_title:"Crée une",hero_em:"chambre de rêve",hero_text:"Couleurs douces, jolis détails et conseils astucieux pour créer un cocon féminin.",hero_cta:"Décorer ma chambre",hero_secondary:"Voir les idées",floating_title:"Douce & rêveuse",floating_text:"Rose · Or · Cocooning",inspiration_eyebrow:"Trouve ton style",inspiration_title:"De belles chambres pour tous",inspiration_text:"Mélange un thème à tes couleurs préférées avec tes propres détails.",card1_title:"Coquette rose",card1_text:"Nœuds, volants et accents dorés.",card2_title:"Pastel cocooning",card2_text:"Tons doux, tissus moelleux et calme.",card3_title:"Féminin moderne",card3_text:"Lignes épurées et détails élégants.",demo_eyebrow:"Aperçu visuel",demo_title:"Imagine ta chambre",demo_text:"Ajoute une photo, décris ton envie et essaye un aperçu décoratif local.",photo_label:"Photo de la chambre",upload_text:"Touchez pour ajouter une photo<br><small>PNG ou JPG</small>",wish_label:"Décris ton style rêvé",wish_placeholder:"Murs roses, miroir doré, lumières chaleureuses...",style_label:"Choisis un style",style1:"Coquette",style2:"Kawaii",style3:"Élégant",generate_btn:"Créer l’aperçu",preview_empty:"Ton aperçu apparaîtra ici",guides_eyebrow:"Guide utile",guides_title:"Trois étapes pour une belle chambre",guide1_title:"Choisis une palette",guide1_text:"Prends une couleur principale, un neutre doux et un détail métallique.",guide2_title:"Mets l’accent",guide2_text:"Commence par le lit ou le bureau avec miroir ou art mural.",guide3_title:"Ajoute une touche magique",guide3_text:"Termine avec lumières chaudes, fleurs, nœuds et tissus doux.",videos_eyebrow:"Regarde & apprends",videos_title:"Idées faciles",video1_title:"Transformation rose express",video2_title:"Stylise ton bureau",video3_title:"Astuce de lumière chaude",footer_text:"Créé pour de beaux espaces"},
+      de: {nav_inspiration:"Inspiration",nav_demo:"Demo testen",nav_guides:"Anleitungen",nav_videos:"Videos",eyebrow:"Dein Traumzaimmer",hero_title:"Gestalte dein",hero_em:"Traumzimmer",hero_text:"Sanfte Farben und hübsche Details für einen wunderschönen, femininen Rückzugsort.",hero_cta:"Zimmer gestalten",hero_secondary:"Ideen ansehen",floating_title:"Weich & verträumt",floating_text:"Rosa · Gold · Gemütlich",inspiration_eyebrow:"Finde deinen Stil",inspiration_title:"Schöne Zimmer für jeden Geschmack",inspiration_text:"Kombiniere ein Thema mit deinen Lieblingsfarben und persönlichen Details.",card1_title:"Rose Coquette",card1_text:"Schleifen, Rüschen und goldene Akzente.",card2_title:"Pastell gemütlich",card2_text:"Sanfte Töne, kuschelige Stoffe und Ruhe.",card3_title:"Modern feminin",card3_text:"Klare Linien mit eleganten Details.",demo_eyebrow:"Vorschau",demo_title:"Stell dir dein Zimmer vor",demo_text:"Lade ein Foto hoch und teste eine dekorative Vorschau mit lokalen Effekten.",photo_label:"Zimmerfoto",upload_text:"Tippe zum Hochladen<br><small>PNG oder JPG</small>",wish_label:"Beschreibe deinen Wunschstil",wish_placeholder:"Rosa Wände, goldener Spiegel, warme Lichter...",style_label:"Wähle einen Stil",style1:"Coquette",style2:"Kawaii",style3:"Elegant",generate_btn:"Vorschau erstellen",preview_empty:"Deine Vorschau erscheint hier",guides_eyebrow:"Hilfreicher Guide",guides_title:"Drei Schritte zum schöneren Zimmer",guide1_title:"Palette wählen",guide1_text:"Wähle eine Hauptfarbe, einen neutralen Ton und ein metallic Detail.",guide2_title:"Blickfang gestalten",guide2_text:"Beginne mit Bett oder Schreibtisch und setze Spiegel oder Bild ein.",guide3_title:"Magische Details",guide3_text:"Ergänze warmes Licht, Blumen, Schleifen und weiche Stoffe.",videos_eyebrow:"Sehen & lernen",videos_title:"Einfach dekorieren",video1_title:"Schnelles Rosa-Makeover",video2_title:"Schreibtisch gestalten",video3_title:"Warmer Licht-Trick",footer_text:"Für wunderschöne Räume"},
+      pt: {nav_inspiration:"Inspiração",nav_demo:"Testar demo",nav_guides:"Guias",nav_videos:"Vídeos",eyebrow:"Seu espaço dos sonhos",hero_title:"Crie um",hero_em:"quarto encantado",hero_text:"Cores suaves e detalhes fofos para transformar seu quarto num refúgio feminino.",hero_cta:"Decorar meu quarto",hero_secondary:"Ver ideias",floating_title:"Suave e sonhador",floating_text:"Rosa · Dourado · Aconchego",inspiration_eyebrow:"Encontre seu estilo",inspiration_title:"Quartos lindos para todos",inspiration_text:"Misture um tema com suas cores favoritas e detalhes pessoais.",card1_title:"Coquette rosa",card1_text:"Laços, babados e dourado quente.",card2_title:"Pastel aconchegante",card2_text:"Tons suaves, tecidos macios e calma.",card3_title:"Feminino moderno",card3_text:"Linhas leves e detalhes elegantes.",demo_eyebrow:"Prévia visual",demo_title:"Imagine seu quarto",demo_text:"Envie uma foto e teste uma prévia decorativa com efeitos locais.",photo_label:"Foto do quarto",upload_text:"Toque para enviar uma foto<br><small>PNG ou JPG</small>",wish_label:"Descreva seu estilo dos sonhos",wish_placeholder:"Paredes rosas, espelho dourado, luzes quentes...",style_label:"Escolha um estilo",style1:"Coquette",style2:"Kawaii",style3:"Elegante",generate_btn:"Criar prévia",preview_empty:"Sua prévia aparecerá aqui",guides_eyebrow:"Guia útil",guides_title:"Três passos para um quarto bonito",guide1_title:"Escolha uma paleta",guide1_text:"Use uma cor principal, um neutro suave e um detalhe metálico.",guide2_title:"Destaque o ponto central",guide2_text:"Comece pela cama ou mesa e use espelho ou arte.",guide3_title:"Adicione magia",guide3_text:"Finalize com luzes, flores, laços e texturas macias.",videos_eyebrow:"Assista e aprenda",videos_title:"Ideias fáceis",video1_title:"Transformação rosa rápida",video2_title:"Estilize sua escrivaninha",video3_title:"Truque de luz quente",footer_text:"Feito para espaços encantadores"}
+    };
+
+    const languageSelect = document.getElementById("language");
+    const savedLang = localStorage.getItem("dreamyLang");
+    if (savedLang && translations[savedLang]) languageSelect.value = savedLang;
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (dict[el.dataset.i18n] !== undefined) el.innerHTML = dict[el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key] !== undefined) el.placeholder = dict[key].replace(/<[^>]*>/g, "");
+      });
+      localStorage.setItem("dreamyLang", lang);
+    }
+    languageSelect.addEventListener("change", e => applyLanguage(e.target.value));
+    applyLanguage(languageSelect.value);
+
+    document.querySelectorAll(".style-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".style-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    const photoInput = document.getElementById("photoInput");
+    const preview = document.getElementById("preview");
+    const previewImage = document.getElementById("previewImage");
+    const uploadText = document.getElementById("uploadText");
+    const toast = document.getElementById("toast");
+    let uploadedImageUrl = null;
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please choose an image file.");
+        return;
+      }
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
+      uploadedImageUrl = URL.createObjectURL(file);
+      previewImage.src = uploadedImageUrl;
+      previewImage.hidden = false;
+      preview.classList.remove("empty");
+      preview.classList.remove("ready");
+      preview.querySelector("[data-i18n]").hidden = true;
+      uploadText.textContent = file.name;
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      if (!uploadedImageUrl) {
+        showToast(document.documentElement.lang === "it" ? "Carica prima una foto della camera." : "Please upload a room photo first.");
+        document.getElementById("uploadBox").scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+      preview.classList.add("ready");
+      showToast(document.documentElement.lang === "it" ? "Anteprima decorativa creata!" : "Decorative preview created!");
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.querySelectorAll(".play").forEach(button => {
+      button.addEventListener("click", () => showToast(document.documentElement.lang === "it" ? "Video tutorial: contenuto in arrivo." : "Tutorial video: sample placeholder."));
+    });
+  </script>
+</body>
+</html>
